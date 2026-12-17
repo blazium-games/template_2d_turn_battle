@@ -31,9 +31,14 @@ BootGuard="*res://autoload/boot_guard.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 
+[gui]
+
+theme/custom="res://scenes/hud_theme.tres"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
 
 [input]
 

@@ -52,7 +52,10 @@ func _presenter() -> Node:
 	var loop := Engine.get_main_loop()
 	if loop == null or not (loop is SceneTree):
 		return null
-	return loop.root.get_node_or_null("Opener")
+	var node: Node = loop.root.get_node_or_null("Opener")
+	if node == null:
+		node = loop.root.get_node_or_null("Follow")
+	return node
 
 func _live_rules() -> Object:
 	var node := _presenter()

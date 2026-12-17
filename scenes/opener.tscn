@@ -1,26 +1,105 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/tiles/overworld.png" id="2_ground"]
+[ext_resource type="SpriteFrames" path="res://assets/pixelboy_ninja_adventure/actors/ninja_frames.tres" id="3_ninja"]
+[ext_resource type="SpriteFrames" path="res://assets/pixelboy_ninja_adventure/actors/cyclops_frames.tres" id="4_cyclops"]
+[ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/actors/shadow.png" id="5_shadow"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/audio/step.ogg" id="6_step"]
+[ext_resource type="PackedScene" path="res://scenes/veil.tscn" id="7_veil"]
 
 [node name="Opener" type="Node2D"]
 script = ExtResource("1_opener")
+
 [node name="SheetLens" type="Camera2D" parent="."]
-position = Vector2(160, 120)
-[node name="Overworld" type="ColorRect" parent="."]
-offset_left = 40
-offset_top = 40
-offset_right = 240
-offset_bottom = 160
-color = Color(0.2, 0.25, 0.2, 1)
-[node name="FighterA" type="ColorRect" parent="."]
-offset_left = 88
-offset_top = 88
-offset_right = 112
-offset_bottom = 112
-color = Color(0.9, 0.3, 0.3, 1)
-[node name="FighterB" type="ColorRect" parent="."]
-offset_left = 168
-offset_top = 88
-offset_right = 192
-offset_bottom = 112
-color = Color(0.3, 0.4, 0.9, 1)
+position = Vector2(140, 100)
+zoom = Vector2(4, 4)
+
+[node name="Overworld" type="Sprite2D" parent="."]
+position = Vector2(-20, 4)
+texture = ExtResource("2_ground")
+centered = false
+
+[node name="FighterB" type="AnimatedSprite2D" parent="."]
+position = Vector2(140, 50)
+scale = Vector2(0.8, 0.8)
+sprite_frames = ExtResource("4_cyclops")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Shadow" type="Sprite2D" parent="FighterB"]
+show_behind_parent = true
+modulate = Color(1, 1, 1, 0.55)
+position = Vector2(0, 22)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("5_shadow")
+
+[node name="FighterA" type="AnimatedSprite2D" parent="."]
+position = Vector2(140, 140)
+sprite_frames = ExtResource("3_ninja")
+animation = &"idle_up"
+
+[node name="Shadow" type="Sprite2D" parent="FighterA"]
+show_behind_parent = true
+modulate = Color(1, 1, 1, 0.55)
+position = Vector2(0, 7)
+texture = ExtResource("5_shadow")
+
+[node name="Step" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_step")
+volume_db = -10.0
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="TitleBox" type="PanelContainer" parent="Hud"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 384.0
+offset_bottom = 132.0
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="Hud/TitleBox"]
+layout_mode = 2
+theme_override_constants/separation = -4
+
+[node name="Title" type="Label" parent="Hud/TitleBox/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.851, 0.6, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = "TURN BATTLE"
+
+[node name="Tagline" type="Label" parent="Hud/TitleBox/Lines"]
+layout_mode = 2
+text = "Walk north. Win the fight."
+
+[node name="Brand" type="Label" parent="Hud"]
+offset_left = 880.0
+offset_top = 24.0
+offset_right = 1256.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.851, 0.6, 1, 0.85)
+text = "Made with Blazium"
+horizontal_alignment = 2
+
+[node name="NoteBox" type="PanelContainer" parent="Hud"]
+offset_left = 240.0
+offset_top = 572.0
+offset_right = 1040.0
+offset_bottom = 632.0
+mouse_filter = 2
+
+[node name="Note" type="Label" parent="Hud/NoteBox"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="Hud"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Veil" parent="Hud" instance=ExtResource("7_veil")]

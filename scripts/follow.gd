@@ -242,6 +242,7 @@ func _wobble(box: Control) -> void:
 # Floating text in the world, e.g. "-2" over a hit or "+1" over a mend.
 func _float_words(spot: Vector2, words: String, tint: Color) -> void:
 	var text := Label.new()
+	text.theme = preload("res://scenes/hud_theme.tres")
 	text.text = words
 	text.add_theme_font_size_override("font_size", 32)
 	text.scale = Vector2(0.75, 0.75)

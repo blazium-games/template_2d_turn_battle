@@ -1,5 +1,6 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
+[ext_resource type="Theme" path="res://scenes/hud_theme.tres" id="hud_theme"]
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
 [ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/tiles/overworld.png" id="2_ground"]
 [ext_resource type="SpriteFrames" path="res://assets/pixelboy_ninja_adventure/actors/ninja_frames.tres" id="3_ninja"]
@@ -52,6 +53,7 @@ volume_db = -10.0
 [node name="Hud" type="CanvasLayer" parent="."]
 
 [node name="TitleBox" type="PanelContainer" parent="Hud"]
+theme = ExtResource("hud_theme")
 offset_left = 24.0
 offset_top = 24.0
 offset_right = 384.0
@@ -73,6 +75,7 @@ layout_mode = 2
 text = "Walk north. Win the fight."
 
 [node name="Brand" type="Label" parent="Hud"]
+theme = ExtResource("hud_theme")
 offset_left = 880.0
 offset_top = 24.0
 offset_right = 1256.0
@@ -82,6 +85,7 @@ text = "Made with Blazium"
 horizontal_alignment = 2
 
 [node name="NoteBox" type="PanelContainer" parent="Hud"]
+theme = ExtResource("hud_theme")
 offset_left = 240.0
 offset_top = 572.0
 offset_right = 1040.0

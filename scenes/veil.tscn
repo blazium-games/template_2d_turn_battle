@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
+[ext_resource type="Theme" path="res://scenes/hud_theme.tres" id="hud_theme"]
 [ext_resource type="Script" path="res://scripts/veil.gd" id="1_veil"]
 
 [node name="Veil" type="ColorRect"]
+theme = ExtResource("hud_theme")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

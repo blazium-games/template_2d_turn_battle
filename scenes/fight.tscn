@@ -1,5 +1,6 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=26 format=3]
 
+[ext_resource type="Theme" path="res://scenes/hud_theme.tres" id="hud_theme"]
 [ext_resource type="Script" path="res://scripts/follow.gd" id="1_follow"]
 [ext_resource type="Texture2D" path="res://assets/pixelboy_ninja_adventure/tiles/arena.png" id="2_field"]
 [ext_resource type="SpriteFrames" path="res://assets/pixelboy_ninja_adventure/actors/ninja_frames.tres" id="3_ninja"]
@@ -141,6 +142,7 @@ volume_db = -18.0
 [node name="Hud" type="CanvasLayer" parent="."]
 
 [node name="HeroCard" type="PanelContainer" parent="Hud"]
+theme = ExtResource("hud_theme")
 offset_left = 24.0
 offset_top = 20.0
 offset_right = 484.0
@@ -188,6 +190,7 @@ layout_mode = 2
 text = "6 / 8"
 
 [node name="FoeCard" type="PanelContainer" parent="Hud"]
+theme = ExtResource("hud_theme")
 offset_left = 796.0
 offset_top = 20.0
 offset_right = 1256.0
@@ -235,6 +238,7 @@ layout_mode = 2
 text = "6 / 8"
 
 [node name="Turn" type="Label" parent="Hud"]
+theme = ExtResource("hud_theme")
 offset_left = 490.0
 offset_top = 36.0
 offset_right = 790.0
@@ -246,6 +250,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NoteBox" type="PanelContainer" parent="Hud"]
+theme = ExtResource("hud_theme")
 offset_left = 160.0
 offset_top = 568.0
 offset_right = 1120.0
@@ -259,6 +264,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Brand" type="Label" parent="Hud"]
+theme = ExtResource("hud_theme")
 offset_left = 880.0
 offset_top = 630.0
 offset_right = 1256.0
